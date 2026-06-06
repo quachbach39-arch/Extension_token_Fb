@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            background: #0a0f1e;
+            color: #00ffaa;
+            font-family: monospace;
+            padding: 16px;
+            width: 400px;
+        }
+
+        .header {
+            font-size: 18px;
+            border-bottom: 1px solid #00ffaa;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 4px;
+        }
+
+        input,
+        textarea,
+        button {
+            background: #111;
+            border: 1px solid #333;
+            color: #0f0;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            font-family: monospace;
+        }
+
+        button {
+            background: #2a2f3f;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #3a4f6f;
+        }
+
+        .token-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .token-row input {
+            flex: 1;
+        }
+
+        #auto-token-btn {
+            width: auto;
+            white-space: nowrap;
+            background: #2a5f5f;
+        }
+
+        #auto-token-btn:disabled {
+            opacity: 0.5;
+        }
+
+        #token-status {
+            font-size: 10px;
+            margin-top: 4px;
+            color: #aaa;
+        }
+
+        .progress-container {
+            margin: 12px 0;
+            display: none;
+        }
+
+        .progress-bar-bg {
+            background: #222;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background: #00ffaa;
+            width: 0%;
+            height: 100%;
+            transition: width 0.1s;
+        }
+
+        .progress-text {
+            font-size: 10px;
+            text-align: right;
+            margin-top: 4px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #222;
+            padding: 6px;
+            text-align: left;
+        }
+
+        th {
+            background: #1a1f2e;
+        }
+
+        .avatar-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .status-badge {
+            color: #ff7777;
+        }
+
+        #export-btn {
+            background: #2a6f6f;
+            margin-top: 8px;
+        }
+
+        #export-btn:hover {
+            background: #2a8f8f;
+        }
+
+        .flex-btns {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .flex-btns button {
+            flex: 1;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* Collapsible Traffic Logs styling */
+        .traffic-entry {
+            border: 1px solid #1a2238;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            overflow: hidden;
+            background: #0d1222;
+            transition: all 0.2s ease;
+        }
+
+        .traffic-entry:hover {
+            border-color: #00ffaa;
+            box-shadow: 0 0 8px rgba(0, 255, 170, 0.15);
+        }
+
+        .traffic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: #151c30;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+
+        .traffic-header:hover {
+            background: #1e2844;
+        }
+
+        .traffic-entry.collapsed .traffic-header {
+            background: #151c30;
+        }
+
+        .traffic-entry:not(.collapsed) .traffic-header {
+            background: #202b48;
+            border-bottom: 1px solid #1a2238;
+        }
+
+        .traffic-details {
+            padding: 10px;
+            background: #090e1a;
+            border-top: none;
+            font-size: 11px;
+            color: #ccc;
+        }
+
+        .traffic-details pre {
+            background: #040710;
+            color: #5fffa3;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #1a2238;
+            overflow-x: auto;
+            max-height: 180px;
+            margin: 4px 0 10px 0;
+            font-family: monospace;
+            font-size: 10px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .traffic-details strong {
+            color: #00ffaa;
+            display: block;
+            margin-top: 6px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .traffic-details .traffic-url-block {
+            word-break: break-all;
+            color: #fff;
+            background: #111827;
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid #1a2238;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">⚡ Instagram Token Grabber</div>
+
+    <div class="form-group">
+        <label>Access Token (Facebook/Instagram)</label>
+        <div class="token-row">
+            <input type="text" id="token-input" placeholder="EAAA... hoặc IGQ...">
+            <button id="auto-token-btn">🔑 TỰ LẤY</button>
+        </div>
+        <div id="token-status">Nhấn "TỰ LẤY" để mở Instagram và lấy token tự động</div>
+    </div>
+
+    <div class="form-group">
+        <label>Danh sách User ID (mỗi dòng một ID)</label>
+        <textarea id="ids-input" rows="5" placeholder="100009658479891&#10;100088921827361"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Danh sách Group ID / URL (mỗi dòng một nhóm)</label>
+        <textarea id="groups-input" rows="5" placeholder="1500392548479022&#10;https://www.facebook.com/groups/1500392548479022/"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Delay giữa các request (ms)</label>
+        <input type="number" id="delay-input" value="500" min="0">
+    </div>
+
+    <div class="flex-btns">
+        <button id="start-btn">▶ BẮT ĐẦU QUÉT</button>
+        <button id="export-btn" style="display: none;">📥 EXPORT JSON</button>
+    </div>
+
+    <div class="progress-container" id="progress-area">
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="bar-fill"></div>
+        </div>
+        <div class="progress-text" id="status-text">Đang chuẩn bị...</div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Avatar</th>
+                    <th>ID</th>
+                    <th>Tên</th>
+                    <th>Giới tính</th>
+                    <th>Ngày sinh</th>
+                    <th>Hometown</th>
+                    <th>Location</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody id="result-tbody">
+                <tr>
+                    <td colspan="8" style="text-align:center">Chưa có dữ liệu</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="form-group" style="margin-top: 16px; border: 1px solid #00ffaa; padding: 10px; border-radius: 4px; background: #0c1424;">
+        <label style="color: #00ffaa; font-weight: bold; margin-bottom: 6px; display: block; font-size: 11px;">🔌 WebSocket Server Connection</label>
+        <div class="token-row" style="margin-bottom: 6px;">
+            <input type="text" id="ws-ip-input" placeholder="127.0.0.1" style="flex: 1;" value="127.0.0.1">
+            <button id="ws-connect-btn" style="width: auto; background: #1a4f3a; color: #00ffaa; border-color: #00ffaa;">KẾT NỐI</button>
+        </div>
+        <div id="ws-status" style="font-size: 10px; color: #ff5555; font-weight: bold;">🔴 Chưa kết nối</div>
+    </div>
+
+    <div class="form-group" style="margin-top: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label style="margin: 0;">System Logs</label>
+            <input type="text" id="log-filter" placeholder="Tìm kiếm / Lọc log..." style="width: 200px; padding: 4px; font-size: 10px;">
+        </div>
+        <div id="debug-log" style="height: 300px; font-size: 10px; background: #050a15; border: 1px solid #333; overflow-y: auto; padding: 6px;"></div>
+    </div>
+
+    <!-- EAA Scanner: hiển thị tất cả payload có EAA/IGQ/access_token -->
+    <div class="form-group" style="margin-top: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label style="margin: 0; color: #ff9900;">🔬 EAA Token Scanner (Full Payload)</label>
+            <div style="display: flex; gap: 6px;">
+                <input type="text" id="eaa-filter" placeholder="Lọc theo URL..." style="width: 150px; padding: 4px; font-size: 10px;">
+                <button onclick="document.getElementById('eaa-log').innerHTML=''" style="width: auto; padding: 4px 8px; font-size: 10px; background: #5f2a2a;">XÓA</button>
+            </div>
+        </div>
+        <div id="eaa-log" style="height: 300px; font-size: 10px; background: #0a0800; border: 1px solid #ff9900; overflow-y: auto; padding: 6px; color: #ffcc00;"></div>
+    </div>
+
+    <script src="panel.js"></script>
+</body>
+
+</html>

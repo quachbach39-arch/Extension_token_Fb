@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "FB Token via Instagram Session",
+  "version": "5.0",
+  "description": "Lấy Facebook Access Token bằng cách inject JS vào session Instagram",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "webRequest",
+    "debugger"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Mở Side Panel"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
